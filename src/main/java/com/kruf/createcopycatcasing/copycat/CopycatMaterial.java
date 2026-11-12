@@ -3,12 +3,14 @@ package com.kruf.createcopycatcasing.copycat;
 import com.kruf.createcopycatcasing.client.CopycatModelProperties;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -39,15 +41,32 @@ public class CopycatMaterial {
         return !material.isAir();
     }
     public void set(BlockState state, ItemStack item) {
-        material = state;
+        material = matchNeighbours(state);
         consumedItem = item.isEmpty() ? ItemStack.EMPTY : item.copyWithCount(1);
         owner.notifyUpdate();
         applyLight();
     }
     public void set(BlockState state) {
-        material = state;
+        material = matchNeighbours(state);
         owner.notifyUpdate();
         applyLight();
+    }
+    private BlockState matchNeighbours(BlockState state){
+        Level level = owner.getLevel();
+        if (level == null || material.is(state.getBlock()))
+            return state;
+        BlockState wrapper = owner.getBlockState();
+        for (Direction side : Direction.values()) {
+            BlockPos neighbour = owner.getBlockPos().relative(side);
+//            if (level.getBlockState(neighbour) != wrapper)
+//                continue; // Uncomment if I want it to compare the axis of neighbour
+            if (!(level.getBlockEntity(neighbour) instanceof ICopycatMaterialBlockEntity be))
+                continue;
+            BlockState other = be.getCopycatMaterial().get();
+            if (other.is(state.getBlock()))
+                return other;
+        }
+        return state;
     }
     public void clear() {
         set(Blocks.AIR.defaultBlockState(), ItemStack.EMPTY);
