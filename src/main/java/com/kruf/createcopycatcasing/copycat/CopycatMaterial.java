@@ -2,6 +2,7 @@ package com.kruf.createcopycatcasing.copycat;
 
 import com.kruf.createcopycatcasing.client.CopycatModelProperties;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -13,6 +14,7 @@ import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.neoforged.neoforge.client.model.data.ModelData;
+import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 
 import javax.annotation.Nullable;
 
@@ -40,12 +42,12 @@ public class CopycatMaterial {
         material = state;
         consumedItem = item.isEmpty() ? ItemStack.EMPTY : item.copyWithCount(1);
         owner.notifyUpdate();
-        updateLight();
+        applyLight();
     }
     public void set(BlockState state) {
         material = state;
         owner.notifyUpdate();
-        updateLight();
+        applyLight();
     }
     public void clear() {
         set(Blocks.AIR.defaultBlockState(), ItemStack.EMPTY);
@@ -91,6 +93,11 @@ public class CopycatMaterial {
         if (!consumedItem.isEmpty())
             tag.put(ITEM_KEY, consumedItem.save(regs));
     }
+    public void writeSafe(CompoundTag tag, HolderLookup.Provider regs) {
+        tag.put(MATERIAL_KEY, NbtUtils.writeBlockState(material));
+        if (!consumedItem.isEmpty())
+            tag.put(ITEM_KEY, new ItemStack(consumedItem.getItemHolder(), 1).save(regs));
+    }
 
     public boolean read(CompoundTag tag, HolderLookup.Provider regs) {
         BlockState prev = material;
@@ -100,13 +107,17 @@ public class CopycatMaterial {
                 : ItemStack.EMPTY;
         return prev != material;
     }
-
-    private void updateLight() {
+    
+    public void applyLight() {
         Level level = owner.getLevel();
-        if (level != null)
-            level.getLightEngine().checkBlock(owner.getBlockPos());
+        if (level == null)
+            return;
+        BlockPos pos = owner.getBlockPos();
+        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
+        if (lightManager != null)
+            lightManager.setLightAt(pos, has() ? material.getLightEmission(level, pos) : 0);
+        level.getLightEngine().checkBlock(pos);
     }
-
 
     public ModelData modelData() {
         return ModelData.builder().with(CopycatModelProperties.MATERIAL, material).build();

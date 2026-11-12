@@ -5,6 +5,7 @@ import com.kruf.createcopycatcasing.registry.BlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.simpleRelays.SimpleKineticBlockEntity;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheelBlock;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -115,5 +117,8 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock implements
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatGetLightEmission(state, level, pos);
     }
-
+    @Override
+    public ItemRequirement getRequiredItems(BlockState state, BlockEntity be) {
+        return copycatRequiredItems((isLarge ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL).getDefaultState());
+    }
 }

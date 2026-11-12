@@ -1,6 +1,7 @@
 package com.kruf.createcopycatcasing.copycat;
 
 import com.simibubi.create.AllTags;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -179,5 +180,8 @@ public interface ICopycatEncasedBlock {
     default int copycatGetLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
         return lightManager != null ? lightManager.getLightAt(pos) : 0;
+    }
+    default ItemRequirement copycatRequiredItems(BlockState inner) {
+        return ItemRequirement.of(inner, null);
     }
 }

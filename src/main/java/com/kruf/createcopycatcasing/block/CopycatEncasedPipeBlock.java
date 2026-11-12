@@ -6,6 +6,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.pipes.EncasedPipeBlock;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -117,6 +119,10 @@ public class CopycatEncasedPipeBlock extends EncasedPipeBlock implements ICopyca
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatGetLightEmission(state, level, pos);
+    }
+    @Override
+    public ItemRequirement getRequiredItems(BlockState state, BlockEntity be) {
+        return copycatRequiredItems(AllBlocks.FLUID_PIPE.getDefaultState());
     }
 }
 

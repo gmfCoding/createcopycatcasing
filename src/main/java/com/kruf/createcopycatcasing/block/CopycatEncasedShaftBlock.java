@@ -5,6 +5,7 @@ import com.kruf.createcopycatcasing.registry.BlockEntityTypes;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedShaftBlock;
+import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -15,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -108,5 +110,9 @@ public class CopycatEncasedShaftBlock extends EncasedShaftBlock implements ICopy
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatGetLightEmission(state, level, pos);
+    }
+    @Override
+    public ItemRequirement getRequiredItems(BlockState state, BlockEntity be) {
+        return copycatRequiredItems(AllBlocks.SHAFT.getDefaultState());
     }
 }
