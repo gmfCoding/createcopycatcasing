@@ -11,7 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CCCPonderScenes {
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> HELPER = helper.withKeyFunction(RegistryEntry::getId);
+        PonderSceneRegistrationHelper<ItemProviderEntry<?>> HELPER = helper.withKeyFunction(RegistryEntry::getId);
 
         HELPER.forComponents(BlockRegistry.COPYCAT_CASING, AllBlocks.SHAFT)
                 .addStoryBoard("shaft/shaft_encasing", CCCKineticsScenes::shaftsCanBeCopycatEncased, AllCreatePonderTags.KINETIC_RELAYS);

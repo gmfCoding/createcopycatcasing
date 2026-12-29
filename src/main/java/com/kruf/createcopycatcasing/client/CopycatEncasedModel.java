@@ -1,13 +1,9 @@
 package com.kruf.createcopycatcasing.client;
 
-import com.kruf.createcopycatcasing.blockentity.CopycatEncasedKineticBlockEntity;
+import com.kruf.createcopycatcasing.CreateCopycatCasing;
 import com.kruf.createcopycatcasing.copycat.ICopycatEncasedBlock;
 import com.kruf.createcopycatcasing.copycat.ICopycatMaterialBlockEntity;
-import com.simibubi.create.AllPartialModels;
-import com.simibubi.create.content.fluids.FluidTransportBehaviour;
-import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.model.BakedModelWrapperWithData;
-import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -22,9 +18,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
+import net.minecraftforge.client.ChunkRenderTypeSet;
+import net.minecraftforge.client.model.data.ModelData;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -37,7 +32,7 @@ public class CopycatEncasedModel extends BakedModelWrapperWithData {
             RenderType.solid(), RenderType.cutoutMipped(), RenderType.cutout(), RenderType.translucent());
 
     private static final Set<ResourceLocation> CASING_TEXTURES = Set.of(
-            ResourceLocation.fromNamespaceAndPath("createcopycatcasing", "block/copycat_casing"));
+            new ResourceLocation(CreateCopycatCasing.MOD_ID, "block/copycat_casing"));
 
     public CopycatEncasedModel(BakedModel originalModel) {
         super(originalModel);

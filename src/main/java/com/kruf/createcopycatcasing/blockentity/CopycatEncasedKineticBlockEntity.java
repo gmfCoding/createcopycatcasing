@@ -1,35 +1,22 @@
 package com.kruf.createcopycatcasing.blockentity;
 
-import com.kruf.createcopycatcasing.block.CopycatEncasedCogwheelBlock;
-import com.kruf.createcopycatcasing.client.CopycatModelProperties;
-import com.kruf.createcopycatcasing.compat.bnb.BnbCompat;
 import com.kruf.createcopycatcasing.copycat.CopycatMaterial;
 import com.kruf.createcopycatcasing.copycat.ICopycatMaterialBlockEntity;
 import com.simibubi.create.api.contraption.transformable.TransformableBlockEntity;
 import com.simibubi.create.api.schematic.nbt.PartialSafeNBT;
 import com.simibubi.create.api.schematic.requirement.SpecialBlockEntityItemRequirement;
 import com.simibubi.create.content.contraptions.StructureTransform;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.kinetics.simpleRelays.SimpleKineticBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.minecraft.world.level.block.TrapDoorBlock;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
-import org.jetbrains.annotations.Nullable;
+import net.minecraftforge.client.model.data.ModelData;
 
 import java.util.List;
 
@@ -58,55 +45,46 @@ public class CopycatEncasedKineticBlockEntity extends SimpleKineticBlockEntity i
         return copycat;
     }
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider regs, boolean clientPacket) {
-        super.write(tag, regs, clientPacket);
-        copycat.write(tag, regs);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
+        copycat.write(tag);
     }
     @Override
-    public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
-        super.writeSafe(tag, registries);
-        copycat.writeSafe(tag, registries);
+    public void writeSafe(CompoundTag tag) {
+        super.writeSafe(tag);
+        copycat.writeSafe(tag);
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider regs, boolean clientPacket) {
-        super.read(tag, regs, clientPacket);
-        boolean changed = copycat.read(tag, regs);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
+        boolean changed = copycat.read(tag);
         if (!changed || level == null)
             return;
         if (level.isClientSide)
             redraw();
         else if (!isVirtual())
-            copycat.applyLight();
+            copycat.updateLight();
     }
 
     @Override
     public void onLoad() {
         super.onLoad();
-//        updateLighting();
-        if(!isVirtual())
-            copycat.applyLight();
+        if (!isVirtual())
+            copycat.updateLight();
     }
 
     private void redraw() {
         requestModelDataUpdate();
         if (!isVirtual()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
-            copycat.applyLight();
+            copycat.updateLight();
         }
-    }
-    private void updateLighting(){
-        BlockPos pos = getBlockPos();
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
-        if(lightManager != null)
-            lightManager.setLightAt(pos, getMaterial().getLightEmission(level, pos));
     }
 
     @Override
     public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
         super.addBehaviours(behaviours);
-        if (getBlockState().getBlock() instanceof CopycatEncasedCogwheelBlock && BnbCompat.isLoaded())
-            BnbCompat.addCogwheelMaterial(this, behaviours);
     }
 
     @Override

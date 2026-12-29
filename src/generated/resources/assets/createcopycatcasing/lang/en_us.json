@@ -1,0 +1,21 @@
+{
+  "block.createcopycatcasing.copycat_casing": "Copycat Casing",
+  "block.createcopycatcasing.copycat_encased_cogwheel": "Copycat Encased Cogwheel",
+  "block.createcopycatcasing.copycat_encased_fluid_pipe": "Copycat Encased Fluid Pipe",
+  "block.createcopycatcasing.copycat_encased_large_cogwheel": "Copycat Encased Large Cogwheel",
+  "block.createcopycatcasing.copycat_encased_shaft": "Copycat Encased Shaft",
+  "createcopycatcasing.ponder.cogwheel_copycat_casing.header": "Encasing Cogwheels with Copycat Casing",
+  "createcopycatcasing.ponder.cogwheel_copycat_casing.text_1": "Copycat Casing can be used to encase Cogwheels",
+  "createcopycatcasing.ponder.cogwheel_copycat_casing.text_2": "Right-click them with a block to give the casing that block's appearance",
+  "createcopycatcasing.ponder.cogwheel_copycat_casing.text_3": "Components added after encasing will not connect to the shaft outputs",
+  "createcopycatcasing.ponder.cogwheel_copycat_casing.text_4": "The Wrench can be used to toggle connections",
+  "createcopycatcasing.ponder.fluid_pipe_copycat_casing.header": "Encasing Fluid Pipes with Copycat Casing",
+  "createcopycatcasing.ponder.fluid_pipe_copycat_casing.text_1": "Copycat Casing can be used to encase Fluid Pipes",
+  "createcopycatcasing.ponder.fluid_pipe_copycat_casing.text_2": "Encased pipes keep their connections, even when a neighbouring pipe is removed",
+  "createcopycatcasing.ponder.fluid_pipe_copycat_casing.text_3": "Right-click them with a block to give the casing that block's appearance",
+  "createcopycatcasing.ponder.fluid_pipe_copycat_casing.text_4": "This lets pipes run through your builds without breaking their look",
+  "createcopycatcasing.ponder.shaft_copycat_casing.header": "Encasing Shafts with Copycat Casing",
+  "createcopycatcasing.ponder.shaft_copycat_casing.text_1": "Copycat Casing can be used to encase Shafts",
+  "createcopycatcasing.ponder.shaft_copycat_casing.text_2": "Right-click it with a block to give the casing that block's appearance, so it can blend into your builds",
+  "creativetab.createcopycatcasing.main": "Create: Copycat Casing"
+}

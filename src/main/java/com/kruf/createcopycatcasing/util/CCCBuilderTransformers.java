@@ -92,14 +92,14 @@ public class CCCBuilderTransformers {
                             .texture("casing", CreateCopycatCasing.asResource("block/" + casing + "_casing"))
                             .texture("particle", CreateCopycatCasing.asResource("block/" + casing + "_casing"))
                             .texture("4", CreateCopycatCasing.asResource("block/" + casing + "_" + gearbox))
-                            .texture("1", ResourceLocation.withDefaultNamespace("block/stripped_" + wood + "_log_top"))
+                            .texture("1", new ResourceLocation("block/stripped_" + wood + "_log_top"))
                             .texture("side", CreateCopycatCasing.asResource("block/" + casing + encasedSuffix));
                 }, false))
                 .item()
                 .model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/" + blockFolder + "/item"))
                         .texture("casing", CreateCopycatCasing.asResource("block/" + casing + "_casing"))
                         .texture("particle", CreateCopycatCasing.asResource("block/" + casing + "_casing"))
-                        .texture("1", ResourceLocation.withDefaultNamespace("block/stripped_" + wood + "_log_top"))
+                        .texture("1", new ResourceLocation("block/stripped_" + wood + "_log_top"))
                         .texture("side", CreateCopycatCasing.asResource("block/" + casing + encasedSuffix)))
                 .build();
     }

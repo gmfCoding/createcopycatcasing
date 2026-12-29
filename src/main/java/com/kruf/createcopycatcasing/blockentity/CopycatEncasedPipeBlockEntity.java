@@ -9,15 +9,13 @@ import com.simibubi.create.content.contraptions.StructureTransform;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlockEntity;
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Clearable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
+import net.minecraftforge.client.model.data.ModelData;
 
 public class CopycatEncasedPipeBlockEntity extends FluidPipeBlockEntity implements ICopycatMaterialBlockEntity, SpecialBlockEntityItemRequirement, PartialSafeNBT, TransformableBlockEntity, Clearable {
     private final CopycatMaterial copycat = new CopycatMaterial(this);
@@ -39,45 +37,39 @@ public class CopycatEncasedPipeBlockEntity extends FluidPipeBlockEntity implemen
         return copycat;
     }
     @Override
-    protected void write(CompoundTag tag, HolderLookup.Provider regs, boolean clientPacket) {
-        super.write(tag, regs, clientPacket);
-        copycat.write(tag, regs);
+    protected void write(CompoundTag tag, boolean clientPacket) {
+        super.write(tag, clientPacket);
+        copycat.write(tag);
     }
     @Override
-    public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
-        super.writeSafe(tag, registries);
-        copycat.writeSafe(tag, registries);
+    public void writeSafe(CompoundTag tag) {
+        super.writeSafe(tag);
+        copycat.writeSafe(tag);
     }
 
     @Override
-    protected void read(CompoundTag tag, HolderLookup.Provider regs, boolean clientPacket) {
-        super.read(tag, regs, clientPacket);
-        boolean changed = copycat.read(tag, regs);
+    protected void read(CompoundTag tag, boolean clientPacket) {
+        super.read(tag, clientPacket);
+        boolean changed = copycat.read(tag);
         if (!changed || level == null)
             return;
         if (level.isClientSide)
             redraw();
         else if (!isVirtual())
-            copycat.applyLight();
+            copycat.updateLight();
     }
     @Override
     public void onLoad() {
         super.onLoad();
-        updateLighting();
+        if (!isVirtual())
+            copycat.updateLight();
     }
     private void redraw() {
         requestModelDataUpdate();
         if (!isVirtual()) {
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 8);
-//            level.getLightEngine().checkBlock(worldPosition);
-            updateLighting();
+            copycat.updateLight();
         }
-    }
-    private void updateLighting(){
-        BlockPos pos = getBlockPos();
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
-        if(lightManager != null)
-            lightManager.setLightAt(pos, getMaterial().getLightEmission(level, pos));
     }
     @Override
     public ModelData getModelData() {

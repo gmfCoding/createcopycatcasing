@@ -7,7 +7,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +19,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
 import org.jetbrains.annotations.Nullable;
 
 public interface ICopycatEncasedBlock {
@@ -47,7 +45,7 @@ public interface ICopycatEncasedBlock {
     }
 
     @Nullable
-    default ItemInteractionResult copycatUseItemOn(ItemStack stack, Level level, BlockPos pos, Player player) {
+    default InteractionResult copycatUseItemOn(ItemStack stack, Level level, BlockPos pos, Player player) {
         if (!(stack.getItem() instanceof BlockItem blockItem))
             return null;
 
@@ -56,33 +54,33 @@ public interface ICopycatEncasedBlock {
             return null;
 
         if (player == null || !player.mayBuild())
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
 
         CopycatMaterial cm = copycatAt(level, pos);
         if (cm == null)
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
 
         if (cm.get().is(material.getBlock())) {
             if (!cm.canCycle())
-                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+                return InteractionResult.PASS;
             if (level.isClientSide)
-                return ItemInteractionResult.SUCCESS;
+                return InteractionResult.SUCCESS;
             cm.cycle();
             level.playSound(null, pos, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, .75f, .95f);
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
         }
 
         if (cm.has())
-            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            return InteractionResult.PASS;
 
         if (level.isClientSide)
-            return ItemInteractionResult.SUCCESS;
+            return InteractionResult.SUCCESS;
 
         cm.set(material, stack);
         if (!player.isCreative())
             stack.shrink(1);
         level.playSound(null, pos, material.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1, .75f);
-        return ItemInteractionResult.SUCCESS;
+        return InteractionResult.SUCCESS;
     }
 
     @Nullable
@@ -111,10 +109,6 @@ public interface ICopycatEncasedBlock {
             if (cm != null && !cm.getConsumedItem().isEmpty())
                 Block.popResource(level, pos, cm.getConsumedItem().copy());
         }
-
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
-        if(lightManager != null)
-            lightManager.setLightAt(pos, 0);
     }
 
     default void copycatPlayerWillDestroy(Level level, BlockPos pos, Player player) {
@@ -173,14 +167,14 @@ public interface ICopycatEncasedBlock {
         CopycatMaterial cm = copycatAt(level, pos);
         return cm != null && cm.has() ? cm.get().getShadeBrightness(level, pos) : 1.0F;
     }
-    default boolean copycatHasDynamicLightEmission(BlockState state) {
-        return true;
-    }
 
     default int copycatGetLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
-        return lightManager != null ? lightManager.getLightAt(pos) : 0;
+        CopycatMaterial cm = copycatAt(level, pos);
+        if (cm == null || !cm.has())
+            return 0;
+        return cm.get().getLightEmission(level, pos);
     }
+
     default ItemRequirement copycatRequiredItems(BlockState inner) {
         return ItemRequirement.of(inner, null);
     }

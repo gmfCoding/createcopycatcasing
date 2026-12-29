@@ -4,19 +4,15 @@ import com.kruf.createcopycatcasing.client.CopycatModelProperties;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
+import net.minecraftforge.client.model.data.ModelData;
 
 import javax.annotation.Nullable;
 
@@ -44,22 +40,19 @@ public class CopycatMaterial {
         material = matchNeighbours(state);
         consumedItem = item.isEmpty() ? ItemStack.EMPTY : item.copyWithCount(1);
         owner.notifyUpdate();
-        applyLight();
+        updateLight();
     }
     public void set(BlockState state) {
         material = matchNeighbours(state);
         owner.notifyUpdate();
-        applyLight();
+        updateLight();
     }
     private BlockState matchNeighbours(BlockState state){
         Level level = owner.getLevel();
         if (level == null || material.is(state.getBlock()))
             return state;
-        BlockState wrapper = owner.getBlockState();
         for (Direction side : Direction.values()) {
             BlockPos neighbour = owner.getBlockPos().relative(side);
-//            if (level.getBlockState(neighbour) != wrapper)
-//                continue; // Uncomment if I want it to compare the axis of neighbour
             if (!(level.getBlockEntity(neighbour) instanceof ICopycatMaterialBlockEntity be))
                 continue;
             BlockState other = be.getCopycatMaterial().get();
@@ -107,35 +100,35 @@ public class CopycatMaterial {
             return m.cycle(BlockStateProperties.ATTACH_FACE);
         return null;
     }
-    public void write(CompoundTag tag, HolderLookup.Provider regs) {
+    public void write(CompoundTag tag) {
         tag.put(MATERIAL_KEY, NbtUtils.writeBlockState(material));
         if (!consumedItem.isEmpty())
-            tag.put(ITEM_KEY, consumedItem.save(regs));
+            tag.put(ITEM_KEY, consumedItem.serializeNBT());
     }
-    public void writeSafe(CompoundTag tag, HolderLookup.Provider regs) {
+    public void writeSafe(CompoundTag tag) {
         tag.put(MATERIAL_KEY, NbtUtils.writeBlockState(material));
-        if (!consumedItem.isEmpty())
-            tag.put(ITEM_KEY, new ItemStack(consumedItem.getItemHolder(), 1).save(regs));
+        if (!consumedItem.isEmpty()) {
+            ItemStack stack = consumedItem.copyWithCount(1);
+            stack.setTag(null);
+            tag.put(ITEM_KEY, stack.serializeNBT());
+        }
     }
 
-    public boolean read(CompoundTag tag, HolderLookup.Provider regs) {
+    public boolean read(CompoundTag tag) {
         BlockState prev = material;
-        material = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound(MATERIAL_KEY));
+        material = NbtUtils.readBlockState(owner.blockHolderGetter(), tag.getCompound(MATERIAL_KEY));
         consumedItem = tag.contains(ITEM_KEY)
-                ? ItemStack.parseOptional(regs, tag.getCompound(ITEM_KEY))
+                ? ItemStack.of(tag.getCompound(ITEM_KEY))
                 : ItemStack.EMPTY;
         return prev != material;
     }
-    
-    public void applyLight() {
+
+    public void updateLight() {
         Level level = owner.getLevel();
         if (level == null)
             return;
         BlockPos pos = owner.getBlockPos();
-        AuxiliaryLightManager lightManager = level.getAuxLightManager(pos);
-        if (lightManager != null)
-            lightManager.setLightAt(pos, has() ? material.getLightEmission(level, pos) : 0);
-        level.getLightEngine().checkBlock(pos);
+        level.getChunkSource().getLightEngine().checkBlock(pos);
     }
 
     public ModelData modelData() {

@@ -1,16 +1,16 @@
 package com.kruf.createcopycatcasing.client;
 
-import com.kruf.createcopycatcasing.block.CopycatEncasedShaftBlock;
+import com.kruf.createcopycatcasing.CreateCopycatCasing;
 import com.kruf.createcopycatcasing.copycat.ICopycatEncasedBlock;
 import com.kruf.createcopycatcasing.registry.BlockRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
-@EventBusSubscriber(modid = "createcopycatcasing", value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = CreateCopycatCasing.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class CopycatColors {
 
     @SubscribeEvent

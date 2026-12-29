@@ -1,9 +1,8 @@
 package com.kruf.createcopycatcasing.client;
 
-import com.simibubi.create.content.fluids.FluidTransportBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
+import net.minecraftforge.client.model.data.ModelData;
+import net.minecraftforge.client.model.data.ModelProperty;
 
 public class CopycatModelProperties {
     public static final ModelProperty<BlockState> MATERIAL = new ModelProperty<>();

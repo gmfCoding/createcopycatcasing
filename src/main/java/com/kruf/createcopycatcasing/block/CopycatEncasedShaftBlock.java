@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
@@ -36,10 +35,10 @@ public class CopycatEncasedShaftBlock extends EncasedShaftBlock implements ICopy
         return BlockEntityTypes.COPYCAT_ENCASED_SHAFT.get();
     }
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemInteractionResult r = copycatUseItemOn(stack, level, pos, player);
-        return r != null ? r : super.useItemOn(stack, state, level, pos, player, hand, hit);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos,
+                                 Player player, InteractionHand hand, BlockHitResult hit) {
+        InteractionResult r = copycatUseItemOn(player.getItemInHand(hand), level, pos, player);
+        return r != null ? r : super.use(state, level, pos, player, hand, hit);
     }
     @Override
     public InteractionResult onWrenched(BlockState state, UseOnContext ctx) {
@@ -54,9 +53,9 @@ public class CopycatEncasedShaftBlock extends EncasedShaftBlock implements ICopy
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         copycatPlayerWillDestroy(level, pos, player);
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
@@ -67,7 +66,7 @@ public class CopycatEncasedShaftBlock extends EncasedShaftBlock implements ICopy
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
         return copycatCloneItemStack(state, target, level, pos, player);
     }
 
@@ -88,23 +87,18 @@ public class CopycatEncasedShaftBlock extends EncasedShaftBlock implements ICopy
         return copycatHidesNeighborFace(level, pos, neighborState, dir);
     }
     @Override
-    protected int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatLightBlock(level, pos);
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatPropagatesSkylightDown(level, pos);
     }
 
     @Override
-    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatShadeBrightness(level, pos);
-    }
-
-    @Override
-    public boolean hasDynamicLightEmission(BlockState state) {
-        return copycatHasDynamicLightEmission(state);
     }
 
     @Override

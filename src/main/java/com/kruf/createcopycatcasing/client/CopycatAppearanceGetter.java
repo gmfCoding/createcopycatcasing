@@ -1,7 +1,5 @@
 package com.kruf.createcopycatcasing.client;
 
-import com.kruf.createcopycatcasing.block.CopycatEncasedShaftBlock;
-import com.kruf.createcopycatcasing.blockentity.CopycatEncasedKineticBlockEntity;
 import com.kruf.createcopycatcasing.copycat.ICopycatEncasedBlock;
 import com.kruf.createcopycatcasing.copycat.ICopycatMaterialBlockEntity;
 import net.minecraft.core.BlockPos;

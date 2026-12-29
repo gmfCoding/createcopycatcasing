@@ -11,19 +11,14 @@ import net.minecraft.resources.ResourceLocation;
 
 public class CreateCopycatCasingSpriteShifts {
     public static final CTSpriteShiftEntry COPYCAT_CASING = CTSpriteShifter.getCT(AllCTTypes.OMNIDIRECTIONAL,
-            ResourceLocation.fromNamespaceAndPath(CreateCopycatCasing.MOD_ID, "block/copycat_casing"),
-            ResourceLocation.fromNamespaceAndPath(CreateCopycatCasing.MOD_ID, "block/copycat_casing_connected")),
-//            omnidirectional("copycat_casing"),
+            CreateCopycatCasing.asResource("block/copycat_casing"),
+            CreateCopycatCasing.asResource("block/copycat_casing_connected")),
         COPYCAT_ENCASED_COGWHEEL_SIDE = CTSpriteShifter.getCT(AllCTTypes.VERTICAL,
-        ResourceLocation.fromNamespaceAndPath(CreateCopycatCasing.MOD_ID, "block/copycat_encased_cogwheel_side"),
-        ResourceLocation.fromNamespaceAndPath(CreateCopycatCasing.MOD_ID, "block/copycat_encased_cogwheel_side_connected")),
-//        vertical("copycat_encased_cogwheel_side"),
+            CreateCopycatCasing.asResource("block/copycat_encased_cogwheel_side"),
+            CreateCopycatCasing.asResource("block/copycat_encased_cogwheel_side_connected")),
         COPYCAT_ENCASED_COGWHEEL_OTHERSIDE = CTSpriteShifter.getCT(AllCTTypes.HORIZONTAL,
-        ResourceLocation.fromNamespaceAndPath(CreateCopycatCasing.MOD_ID, "block/copycat_encased_cogwheel_side"),
-        ResourceLocation.fromNamespaceAndPath(CreateCopycatCasing.MOD_ID, "block/copycat_encased_cogwheel_side_connected"));
-//    horizontal("copycat_encased_cogwheel_side");
-
-
+            CreateCopycatCasing.asResource("block/copycat_encased_cogwheel_side"),
+            CreateCopycatCasing.asResource("block/copycat_encased_cogwheel_side_connected"));
 
     private static SpriteShiftEntry get(String location, String targetLocation){
         return SpriteShifter.get(CreateCopycatCasing.asResource(location), CreateCopycatCasing.asResource(targetLocation));

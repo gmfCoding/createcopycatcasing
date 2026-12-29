@@ -8,17 +8,14 @@ import com.simibubi.create.content.kinetics.simpleRelays.encased.EncasedCogwheel
 import com.simibubi.create.content.schematics.requirement.ItemRequirement;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -41,10 +38,10 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock implements
                 : BlockEntityTypes.COPYCAT_ENCASED_LARGE_COGWHEEL.get();
     }
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-                                              Player player, InteractionHand hand, BlockHitResult hit) {
-        ItemInteractionResult r = copycatUseItemOn(stack, level, pos, player);
-        return r != null ? r : super.useItemOn(stack, state, level, pos, player, hand, hit);
+    public InteractionResult use(BlockState state, Level level, BlockPos pos,
+                                 Player player, InteractionHand hand, BlockHitResult hit) {
+        InteractionResult r = copycatUseItemOn(player.getItemInHand(hand), level, pos, player);
+        return r != null ? r : super.use(state, level, pos, player, hand, hit);
     }
 
     @Override
@@ -61,20 +58,20 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock implements
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+    public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         copycatPlayerWillDestroy(level, pos, player);
-        return super.playerWillDestroy(level, pos, state, player);
+        super.playerWillDestroy(level, pos, state, player);
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, BlockGetter level, BlockPos pos, Player player) {
         return copycatCloneItemStack(state, target, level, pos, player);
     }
 
     @Override
     public ItemStack getInnerCloneItem(BlockState state, HitResult target) {
         if (target instanceof BlockHitResult hit && hit.getDirection().getAxis() != getRotationAxis(state))
-            return isLarge ? AllBlocks.LARGE_COGWHEEL.asStack() : AllBlocks.COGWHEEL.asStack();
+            return isLargeCog() ? AllBlocks.LARGE_COGWHEEL.asStack() : AllBlocks.COGWHEEL.asStack();
         return ItemStack.EMPTY;
     }
 
@@ -95,22 +92,18 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock implements
         return copycatHidesNeighborFace(level, pos, neighborState, dir);
     }
     @Override
-    protected int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
+    public int getLightBlock(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatLightBlock(level, pos);
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatPropagatesSkylightDown(level, pos);
     }
 
     @Override
-    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return copycatShadeBrightness(level, pos);
-    }
-    @Override
-    public boolean hasDynamicLightEmission(BlockState state) {
-        return copycatHasDynamicLightEmission(state);
     }
 
     @Override
@@ -119,6 +112,6 @@ public class CopycatEncasedCogwheelBlock extends EncasedCogwheelBlock implements
     }
     @Override
     public ItemRequirement getRequiredItems(BlockState state, BlockEntity be) {
-        return copycatRequiredItems((isLarge ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL).getDefaultState());
+        return copycatRequiredItems((isLargeCog() ? AllBlocks.LARGE_COGWHEEL : AllBlocks.COGWHEEL).getDefaultState());
     }
 }

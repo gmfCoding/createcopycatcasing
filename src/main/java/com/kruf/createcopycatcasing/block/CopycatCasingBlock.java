@@ -7,9 +7,8 @@ import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.common.world.AuxiliaryLightManager;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 public class CopycatCasingBlock extends CasingBlock  {
     public CopycatCasingBlock(Properties pProperties) {
@@ -18,14 +17,14 @@ public class CopycatCasingBlock extends CasingBlock  {
 
     @Override
     @OnlyIn(Dist.CLIENT)
-    protected boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
+    public boolean skipRendering(BlockState state, BlockState adjacentState, Direction direction) {
         return
               adjacentState.getBlock() instanceof CopycatCasingBlock ||
                 super.skipRendering(state, adjacentState, direction);
     }
 
     @Override
-    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return 1f;
     }
 
@@ -35,7 +34,7 @@ public class CopycatCasingBlock extends CasingBlock  {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;
     }
 

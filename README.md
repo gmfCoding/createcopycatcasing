@@ -12,6 +12,16 @@
 
 The mod adds a new casing block, made by applying zinc to stripped logs. Encase shafts, cogwheels, large cogwheels and fluid pipes with the Copycat Casing. Right-click an encased block with a full block to give the casing its look.
 
+## Requirements (1.20.1)
+
+This branch (`mc1.20.1`) is a backport of the mod to Minecraft 1.20.1:
+
+- Minecraft 1.20.1 with Forge 47.3+
+- [Create 6.0.8 for Minecraft 1.20.1](https://maven.createmod.net/com/simibubi/create/create-1.20.1/) (which bundles Ponder and Flywheel)
+- Java 17
+
+Build the mod with `./gradlew build`; the reobfuscated mod jar is written to `build/libs/`.
+
 <p align="center">
   <img src="https://cdn.modrinth.com/data/3sbnHYvu/images/9eebe3a55732dcab99acb2728cba930e3819ad98.png" alt="Copycat-encased shafts, cogwheels and pipes blending into a build" width="700">
 </p>
