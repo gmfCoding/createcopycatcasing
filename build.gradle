@@ -17,6 +17,10 @@ repositories {
     // Add here additional repositories if required by some of the dependencies below.
     maven { url = "https://maven.createmod.net" } // Create, flywheel, ponder
     maven { url = "https://maven.ithundxr.dev/mirror" } // Registrate
+    exclusiveContent {
+        forRepository { maven { url = "https://api.modrinth.com/maven" } }
+        filter { includeGroup "maven.modrinth" }
+    }
     mavenCentral()
 }
 
@@ -72,6 +76,15 @@ dependencies {
     modCompileOnly("dev.engine-room.flywheel:flywheel-forge-api-${minecraft_version}:${flywheel_version}")
     modRuntimeOnly("dev.engine-room.flywheel:flywheel-forge-${minecraft_version}:${flywheel_version}")
     modImplementation("com.tterrag.registrate:Registrate:${registrate_version}")
+
+    // Optional: Greate (GregTech addon for Create) compatibility, only needed at compile time
+    modCompileOnly("maven.modrinth:greate:${greate_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:gregtechceu-modern:${gtceu_version}") { transitive = false }
+    // Present in dev runs so the compatibility can be tested (disable with -PgreateRuntime=false)
+    if (!"false".equals(project.findProperty("greateRuntime"))) {
+        modRuntimeOnly("maven.modrinth:greate:${greate_version}") { transitive = false }
+        modRuntimeOnly("maven.modrinth:gregtechceu-modern:${gtceu_version}") { transitive = false }
+    }
 
     // Create's mixins use MixinExtras; Create bundles it for players, but the dev dependency does not
     runtimeOnly("io.github.llamalad7:mixinextras-forge:${mixin_extras_version}")

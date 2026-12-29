@@ -1,5 +1,125 @@
 {
   "values": [
+    {
+      "id": "createcopycatcasing:copycat_encased_andesite_alloy_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_andesite_alloy_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_andesite_alloy_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_steel_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_steel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_steel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_aluminium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_aluminium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_aluminium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_stainless_steel_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_stainless_steel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_stainless_steel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_titanium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_titanium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_titanium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_tungsten_steel_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_tungsten_steel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_tungsten_steel_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_rhodium_plated_palladium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_rhodium_plated_palladium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_rhodium_plated_palladium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_naquadah_alloy_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_naquadah_alloy_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_naquadah_alloy_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_darmstadtium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_darmstadtium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_darmstadtium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_neutronium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_neutronium_cogwheel",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_large_neutronium_cogwheel",
+      "required": false
+    },
     "createcopycatcasing:copycat_casing",
     "createcopycatcasing:copycat_encased_shaft",
     "createcopycatcasing:copycat_encased_cogwheel",

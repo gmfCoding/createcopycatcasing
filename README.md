@@ -22,6 +22,16 @@ This branch (`mc1.20.1`) is a backport of the mod to Minecraft 1.20.1:
 
 Build the mod with `./gradlew build`; the reobfuscated mod jar is written to `build/libs/`.
 
+## Optional integration: Greate
+
+When [Greate](https://modrinth.com/mod/greate) (and its GregTech CEu dependency) is installed, the mod additionally registers copycat versions of Greate's tiered kinetic blocks, which behave exactly like the regular ones:
+
+- Copycat Encased Shafts / Cogwheels / Large Cogwheels for every Greate kinetic material tier (Andesite Alloy, Steel, Aluminium, Stainless Steel, Titanium, Tungstensteel, Rhodium Plated Palladium, Naquadah Alloy, Darmstadtium, Neutronium)
+- Encasing a Greate shaft or cogwheel with a Copycat Casing produces the matching copycat block, keeping the tier's stress capacity
+- Breaking them returns the corresponding Greate block
+
+These blocks are only registered when Greate is present; the data files they need are marked as optional, so the backport loads cleanly on setups without Greate. Greate is a compile-only dependency: `./gradlew build` does not need it, but `./gradlew runData` uses it (disable with `-PgreateRuntime=false`) so the compat assets can be regenerated.
+
 <p align="center">
   <img src="https://cdn.modrinth.com/data/3sbnHYvu/images/9eebe3a55732dcab99acb2728cba930e3819ad98.png" alt="Copycat-encased shafts, cogwheels and pipes blending into a build" width="700">
 </p>

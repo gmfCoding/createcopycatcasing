@@ -1,0 +1,9 @@
+{
+  "parent": "createcopycatcasing:block/copycat_encased_large_cogwheel/item",
+  "textures": {
+    "1": "minecraft:block/stripped_spruce_log_top",
+    "casing": "createcopycatcasing:block/copycat_casing",
+    "particle": "createcopycatcasing:block/copycat_casing",
+    "side": "createcopycatcasing:block/copycat_encased_cogwheel_side_connected"
+  }
+}

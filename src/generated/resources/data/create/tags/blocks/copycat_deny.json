@@ -1,5 +1,45 @@
 {
   "values": [
+    {
+      "id": "createcopycatcasing:copycat_encased_andesite_alloy_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_steel_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_aluminium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_stainless_steel_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_titanium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_tungsten_steel_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_rhodium_plated_palladium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_naquadah_alloy_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_darmstadtium_shaft",
+      "required": false
+    },
+    {
+      "id": "createcopycatcasing:copycat_encased_neutronium_shaft",
+      "required": false
+    },
     "createcopycatcasing:copycat_casing",
     "createcopycatcasing:copycat_encased_shaft"
   ]

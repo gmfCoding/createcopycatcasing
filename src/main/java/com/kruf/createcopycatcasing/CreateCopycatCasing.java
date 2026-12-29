@@ -1,5 +1,7 @@
 package com.kruf.createcopycatcasing;
 
+import com.kruf.createcopycatcasing.compat.GreateCompat;
+import com.kruf.createcopycatcasing.datagen.CCCBlockTags;
 import com.kruf.createcopycatcasing.ponder.CCCPonderPlugin;
 import com.kruf.createcopycatcasing.registry.BlockEntityTypes;
 import com.kruf.createcopycatcasing.registry.BlockRegistry;
@@ -45,10 +47,14 @@ public class CreateCopycatCasing {
             PonderIndex.addPlugin(new CCCPonderPlugin());
             PonderIndex.getLangAccess().provideLang(MOD_ID, provider::add);
         });
+        REGISTRATE.addDataGenerator(ProviderType.BLOCK_TAGS, CCCBlockTags::addOptionalGreateTags);
 
         CreativeTabs.register(modEventBus);
         BlockEntityTypes.register();
         BlockRegistry.register();
+
+        // Optional Greate (GregTech addon for Create) compatibility
+        GreateCompat.init(modEventBus);
     }
 
     public static ResourceLocation asResource(String path) {
